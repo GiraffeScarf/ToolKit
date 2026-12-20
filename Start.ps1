@@ -1,6 +1,5 @@
 [CmdletBinding()]
 param(
-    # Optional: used by the generated BAT to avoid asking for a second password.
     [Security.SecureString]$MasterSecure
 )
 $ErrorActionPreference = 'Stop'
@@ -151,6 +150,8 @@ try {
     $zipBytes = Open-SealedBundle -Path $encrypted -Secret $secure
     [void][IO.Directory]::CreateDirectory($temp)
     Expand-PrivateBootstrap -ZipBytes $zipBytes -Folder $temp
+    # All downloaded .pkg files and extracted application folders go here,
+    # regardless of where Start.ps1 itself was launched from.
     $outputRoot = 'C:\Temp\Toolkit'  # Absolute package download and extraction folder
     try {
         [void][IO.Directory]::CreateDirectory($outputRoot)
